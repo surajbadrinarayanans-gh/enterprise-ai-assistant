@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+web/dist/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.tfvars
+*.tfstate*
+.terraform/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

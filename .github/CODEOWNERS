@@ -1,0 +1,10 @@
+# Ownership: owners are auto-requested as reviewers.
+# TODO: replace PARTNER_HANDLE with your partner's GitHub username, then uncomment the developer-lane lines.
+# Platform lane
+/infra/               @surajbadrinarayanans-gh
+/k8s/                 @surajbadrinarayanans-gh
+/.github/             @surajbadrinarayanans-gh
+
+# Developer lane
+# /services/          @PARTNER_HANDLE
+# /web/               @PARTNER_HANDLE

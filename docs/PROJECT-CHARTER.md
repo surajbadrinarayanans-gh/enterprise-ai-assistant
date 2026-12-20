@@ -10,9 +10,21 @@
 > section 5 maps *developer concepts* to features, section 6 is the build order. Each section says why it exists.
 
 ## 1. Vision
-Employees ask questions over internal documents **and** structured data, securely, and get cited answers.
-The same knowledge is also exposed to other AI tools through an **MCP server**. The product is built to production standard
-(multi-tenant from day one) and is a **learning vehicle**: every feature must teach a skill that appears in current job descriptions.
+**A proactive, local-first knowledge agent.** Today's assistants wait for a prompt. EKA also **watches** (new documents, support tickets,
+policy changes, a daily schedule), **notices** what needs attention, and **prepares** the work, then **waits for a human approval** before any sensitive action.
+This "proactive agent" idea is current in the market (for example [Anthropic's Claude Duet research preview](https://claude.com/duet)); we build our own, narrower, business-focused version and run most of its thinking on cheap local models.
+
+**The business problem we solve: knowledge decay.** In support and operations teams, answers live in tickets and people's heads while the written docs go stale or contradict each other.
+EKA proactively:
+1. detects **repeated questions or tickets with no documented answer** and drafts a knowledge-base article for approval;
+2. flags **stale or conflicting documents** when a newer policy appears;
+3. sends a **daily briefing** (what changed, what needs a decision);
+4. still answers on demand, with citations ("I don't know" when unsure).
+Reactive Q&A (RAG) is the base; the proactive loop is the differentiator.
+
+The same knowledge is exposed to other AI tools through an **MCP server**. A **model router** keeps easy, high-volume work on a small local model and escalates hard work to a cloud model
+(see [local model feasibility](design/LOCAL-MODEL-FEASIBILITY.md)). The product is built to production standard (multi-tenant from day one) and is a **learning vehicle**: every feature must teach a skill that appears in current job descriptions.
+Delivery model: [branching and CI/CD](design/BRANCHING-AND-CICD.md).
 
 ## 2. Two engineers, one balanced product
 Goal: both people become stronger, well-rounded engineers. Each person **owns** an area and **reviews** the other's, so everyone learns both sides.
@@ -83,9 +95,11 @@ Sources: [Lightcast](https://lightcast.io/blog/buildling-ai-takes-more-than-ai-s
 | S6 UX | streaming answers, React UI | Dockerfile hardening, kind + Helm, Argo CD |
 | S7 Agent | LangGraph + SQL tool + guardrails | read-only DB role, audit log |
 | S8 MCP | MCP server (tools, auth) | deploy and expose MCP server, per-tool metrics |
+| S8b Proactive loop | event triggers + scheduler, triage with a small model, drafts, **approval inbox**, audit trail | event bus/cron on K8s, retries, alerting on stuck approvals |
 | S9 Gateway | provider ports, failover, PII redaction | self-hosted model serving, autoscaling, cost dashboards |
 | S10 Hardening | load tests, chaos tests | SLOs, alerts, runbooks, cloud (Terraform) |
 
 ## 7. Open decisions (to settle in ADRs)
 Monorepo vs separate repos (default: monorepo) · pgvector vs dedicated vector DB · Redpanda vs managed queue · embedding model (local vs API) · MCP transport and auth ·
-which cloud first · GPU access (cloud spot instance for demos only).
+GPU access (cloud spot instance for demos only) · production on AWS: k3s on EC2 vs ECS vs EKS windows (see branching and CI/CD doc) ·
+local model choice and routing threshold (after benchmarks) · which proactive triggers ship first.

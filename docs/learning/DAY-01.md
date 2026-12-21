@@ -3,7 +3,7 @@
 Who: both of you. Time: 10:00-10:30 pm.
 Goal: by the end you have merged your first PR together and answered the git questions without looking things up.
 
-## Agenda
+## Agenda:
 
 | Time | Step | Who |
 |---|---|---|

@@ -19,6 +19,9 @@ docs/                  charter, design, ADRs, runbooks, interview prep
 concepts/              learning notes with interview questions
 ```
 
+## Branches
+`main` (production) ← `develop` (integration) ← `feat/*`. Details: [docs/design/BRANCHING-AND-CICD.md](docs/design/BRANCHING-AND-CICD.md). Old project: `archive/v1`.
+
 ## Status
 Fresh start, 2026-12-20. Nothing is built yet. Next: slice S0 (see the charter).
 

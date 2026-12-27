@@ -1,4 +1,9 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
+
+load_dotenv()
 
 app = FastAPI()
 
@@ -8,14 +13,10 @@ async def root():
     return {"message": "Hello World"}
 
 
-@app.get("/health")
+@app.get("/healthz")
 async def healthz():
     return {"status": "ok"}
 
-
-def main():
-    print("Hello from enterprise-ai-app!")
-
-
-if __name__ == "__main__":
-    main()
+@app.get("/version")
+async def version():
+    return {"version": os.getenv("APP_VERSION", "dev")}
